@@ -10,7 +10,7 @@ Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
 
 // Admin // this for create new order real time
 Broadcast::channel('admin-orders', function (User $user) {
-    return $user->role === 'admin';
+    return $user->role === 'admin'; // customer
 });
 
 

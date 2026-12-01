@@ -3,6 +3,14 @@
 use App\Modules\Products\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/ping', function () {
+    return response()->json([
+        'message' => 'Pong!',
+        'server_node' => env('APP_NODE', gethostname()),
+        'timestamp' => now()->toDateTimeString(),
+    ]);
+});
+
 
 Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {

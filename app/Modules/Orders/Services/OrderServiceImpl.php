@@ -22,11 +22,11 @@ use Throwable;
 
 class OrderServiceImpl implements OrderService
 {
-    private const TRANSITIONS = [
-        'pending' => ['confirmed', 'cancelled'],
-        'confirmed' => ['shipped', 'cancelled'],
-        'shipped' => ['delivered'],
-    ];
+    // private const TRANSITIONS = [
+    //     'pending' => ['confirmed', 'cancelled'],
+    //     'confirmed' => ['shipped', 'cancelled'],
+    //     'shipped' => ['delivered'],
+    // ];
 
     public function __construct(
         private readonly ProductService $products,
@@ -103,8 +103,8 @@ class OrderServiceImpl implements OrderService
         }
         
         try {
-        //    OrderCreated::dispatch($order);
-            OrderCreatedRealTime::dispatch($order);
+             OrderCreated::dispatch($order);
+           // OrderCreatedRealTime::dispatch($order);
         } 
         
         catch (Throwable $e) {
@@ -125,13 +125,13 @@ class OrderServiceImpl implements OrderService
             throw (new ModelNotFoundException())->setModel(Order::class, [$orderId]);
         }
 
-        $allowed = self::TRANSITIONS[$order->status] ?? [];
+       // $allowed = self::TRANSITIONS[$order->status] ?? [];
 
-        if (! in_array($status, $allowed, true)) {
-            throw new InvalidArgumentException(
-                "Invalid transition from {$order->status} to {$status}."
-            );
-        }
+        // if (! in_array($status, $allowed, true)) {
+        //     throw new InvalidArgumentException(
+        //         "Invalid transition from {$order->status} to {$status}."
+        //     );
+        // }
 
         $order->update(['status' => $status]);
 
